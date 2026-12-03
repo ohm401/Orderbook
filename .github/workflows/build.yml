@@ -20,7 +20,12 @@ jobs:
           gradle-version: "8.9"
 
       - name: Décompresser le projet
-        run: unzip -q OHM-Book.zip
+        run: |
+          echo "Fichiers à la racine :"
+          ls -la
+          ZIP=$(find . -maxdepth 2 -iname "*.zip" | head -n 1)
+          echo "Zip trouvé : $ZIP"
+          unzip -q "$ZIP"
 
       - name: Accepter les licences Android SDK
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
